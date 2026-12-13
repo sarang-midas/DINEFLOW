@@ -19,10 +19,5 @@
         }
       ]
     }
-  ],
-  "functions": {
-    "index.py": {
-      "maxDuration": 30
-    }
-  }
+  ]
 }
