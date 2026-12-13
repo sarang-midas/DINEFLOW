@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#172b2d" />
+  <meta name="description" content="DineFlow AI — an elegant restaurant billing and operations workspace." />
+  <title>DineFlow AI — Restaurant Operations</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <section id="login-screen" class="login-screen">
+    <div class="login-showcase">
+      <div class="showcase-brand"><span class="brand-mark">d<span>·</span></span><span>DINEFLOW <small>RESTAURANT OS</small></span></div>
+      <div class="showcase-copy">
+        <span class="eyebrow light-eyebrow"><i></i> A calmer way to run service</span>
+        <h1>Good service<br />is a <em>system.</em></h1>
+        <p>One thoughtful workspace for the floor, the kitchen and the numbers behind every great shift.</p>
+      </div>
+      <div class="showcase-note">
+        <div class="note-stamp">DF<span>✳</span></div>
+        <div><b>Made for the rhythm of hospitality.</b><small>Orders. People. Stock. Clarity.</small></div>
+      </div>
+      <div class="showcase-orbit orbit-one"></div><div class="showcase-orbit orbit-two"></div>
+      <div class="showcase-pattern">✳</div>
+    </div>
+    <div class="login-panel">
+      <div class="login-mobile-brand"><span class="brand-mark">d<span>·</span></span> DINEFLOW</div>
+      <div class="login-card">
+        <span class="eyebrow">YOUR SERVICE STARTS HERE</span>
+        <h2>Welcome<br />back<span class="coral-dot">.</span></h2>
+        <p class="muted">Sign in to open your restaurant workspace.</p>
+        <form id="login-form" class="login-form">
+          <label for="login-email">Work email</label>
+          <div class="input-wrap"><span class="input-symbol">✉</span><input id="login-email" type="email" value="admin@dineflow.demo" autocomplete="username" required /></div>
+          <label for="login-password">Password</label>
+          <div class="input-wrap"><span class="input-symbol">⌑</span><input id="login-password" type="password" value="DineFlow@2026!" autocomplete="current-password" required /><button type="button" class="reveal-password" id="toggle-password" aria-label="Show password">◉</button></div>
+          <button class="btn btn-dark btn-full login-submit" type="submit"><span>Enter workspace</span><span class="btn-arrow">↗</span></button>
+          <p id="login-error" class="form-error" role="alert"></p>
+        </form>
+        <div class="demo-credentials"><span class="demo-dot"></span><span><b>Demo access</b><small>Credentials are pre-filled for evaluation.</small></span><button type="button" id="copy-demo" class="copy-mini">COPY</button></div>
+      </div>
+      <div class="login-footer"><span>© 2026 DineFlow AI</span><span>BUILT FOR BETTER SERVICE <b>✳</b></span></div>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><span class="brand-mark">d<span>·</span></span><span>DINEFLOW <small>RESTAURANT OS</small></span><button class="mobile-close" id="mobile-close" aria-label="Close navigation">×</button></div>
+      <div class="restaurant-switcher"><div class="restaurant-avatar">L</div><div class="restaurant-name"><b id="restaurant-name-side">The Lime & Ladle</b><small>MAIN RESTAURANT</small></div><span class="switcher-chevron">⌄</span></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" id="main-nav">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">◫</span><span>Overview</span><kbd>01</kbd></button>
+        <button class="nav-link" data-view="pos"><span class="nav-icon">＋</span><span>POS & Billing</span><kbd>02</kbd></button>
+        <button class="nav-link" data-view="orders"><span class="nav-icon">▤</span><span>Orders & Kitchen</span><span class="nav-count" id="nav-active-orders">0</span></button>
+        <button class="nav-link" data-view="tables"><span class="nav-icon">▦</span><span>Floor & Tables</span></button>
+      </nav>
+      <div class="nav-label nav-label-spaced">MANAGE</div>
+      <nav class="main-nav">
+        <button class="nav-link" data-view="menu"><span class="nav-icon">◈</span><span>Menu studio</span></button>
+        <button class="nav-link" data-view="inventory"><span class="nav-icon">▧</span><span>Inventory</span><span class="nav-alert" id="nav-low-stock"></span></button>
+        <button class="nav-link" data-view="customers"><span class="nav-icon">♙</span><span>Customers</span></button>
+        <button class="nav-link" data-view="insights"><span class="nav-icon">⌁</span><span>Insights & AI</span><span class="nav-ai">AI</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="shift-card"><div class="shift-card-top"><span>SHIFT STATUS</span><span class="shift-live"><i></i> LIVE</span></div><b>Service is in motion.</b><small>Keep the details flowing.</small><div class="shift-progress"><span></span></div><div class="shift-card-foot"><span>Today’s workspace</span><span>●</span></div></div>
+        <button class="profile-button" id="profile-button"><span class="profile-avatar" id="profile-initial">S</span><span class="profile-info"><b id="profile-name">Sarang Patil</b><small id="profile-role">Administrator</small></span><span class="profile-menu">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>WORKSPACE</span><b>/</b><strong id="current-section">Overview</strong></div>
+        <div class="topbar-actions"><span class="today-date" id="today-date"></span><span class="topbar-divider"></span><button class="icon-button" id="refresh-button" title="Refresh data">↻</button><button class="top-avatar" id="top-avatar" title="Account">S</button></div>
+      </header>
+      <div id="database-banner" class="database-banner hidden"></div>
+      <section id="view-container" class="view-container" aria-live="polite"></section>
+      <footer class="main-footer"><span>© 2026 DineFlow AI <i>·</i> Service, with a little more clarity.</span><span>CRAFTED FOR THE FLOOR <b>✳</b></span></footer>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

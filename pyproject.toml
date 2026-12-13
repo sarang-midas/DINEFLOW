@@ -1,0 +1,20 @@
+[project]
+name = "dineflow-ai"
+version = "1.0.0"
+description = "A restaurant POS, billing and operations workspace built with vanilla HTML/CSS/JS, Python and MongoDB."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "uvicorn[standard]>=0.30,<1.0",
+  "pymongo[srv]>=4.10,<5.0",
+  "mongomock>=4.3,<5.0",
+  "pydantic>=2.9,<3.0",
+  "python-dotenv>=1.0,<2.0",
+]
+
+[tool.vercel]
+# The root index.py exports the FastAPI application.
+entrypoint = "index:app"
+
+[tool.vercel.fastapi.static]
+cdn = true
